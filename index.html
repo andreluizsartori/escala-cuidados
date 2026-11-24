@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e293b">
+<title>Escala de Cuidados 2027</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--dark:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:var(--dark);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px}
+header .sub{font-size:13px;opacity:.8;margin-top:2px}
+.back{background:none;border:0;color:#fff;font-size:15px;padding:0;margin-bottom:6px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 8px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nbtn{border:0;border-radius:14px;padding:18px 10px;font-size:17px;font-weight:700;color:#fff;cursor:pointer}
+.gbtn{width:100%;margin-top:12px;border:2px solid var(--dark);background:#fff;color:var(--dark);border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+.big{font-size:22px;font-weight:800;margin:2px 0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}
+.mut{color:var(--mut)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700;color:#fff}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.monthbar button{border:0;background:var(--dark);color:#fff;border-radius:10px;width:44px;height:40px;font-size:20px;cursor:pointer}
+.monthbar button:disabled{opacity:.3}
+.monthbar select{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);font-size:16px;padding:0 8px;background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{font-size:11px;text-align:center;color:var(--mut);font-weight:700}
+.cal .d{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;background:#f8fafc;position:relative}
+.cal .d.on{color:#fff;font-weight:700}
+.cal .d.part{font-weight:700}
+.cal .d.today{outline:3px solid #0f172a;outline-offset:1px}
+.cal .d.next::after{content:"";position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:#fff}
+.shift{border-left:6px solid;border-radius:10px;background:#f8fafc;padding:10px 12px;margin-bottom:8px}
+.shift.now{background:#fefce8}
+.shift .t{font-weight:700;font-size:15px}
+.shift .s{font-size:13px;color:var(--mut);margin-top:3px}
+.day{display:flex;gap:10px;padding:8px 6px;border-top:1px solid var(--line);align-items:flex-start}
+.day:first-child{border-top:0}
+.day.today{background:#fefce8;border-radius:10px;border-top-color:transparent}
+.day .dt{width:62px;flex:none;font-weight:700;font-size:14px}
+.day .dt small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.day .who{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.badge{font-size:11px;background:#0f172a;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.hidden{display:none}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:16px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <button class="back hidden" id="back">‹ Voltar</button>
+  <h1 id="title">Escala de Cuidados 2027</h1>
+  <div class="sub" id="subtitle"></div>
+</header>
+<main id="main"></main>
+<script>
+const RAW=[[[2027,1,1,0],[2027,1,4,8],"Afrânio"],[[2027,1,4,8],[2027,1,9,8],"César"],[[2027,1,9,8],[2027,1,11,8],"Rita"],[[2027,1,11,8],[2027,1,13,8],"Odair"],[[2027,1,13,8],[2027,1,15,8],"Cida"],[[2027,1,15,8],[2027,1,18,8],"Afrânio"],[[2027,1,18,8],[2027,1,19,8],"Rita"],[[2027,1,19,8],[2027,1,24,8],"Gorete"],[[2027,1,24,8],[2027,1,25,8],"Cida"],[[2027,1,25,8],[2027,1,27,8],"Rita"],[[2027,1,27,8],[2027,1,29,8],"Cida"],[[2027,1,29,8],[2027,2,1,8],"Afrânio"],[[2027,2,1,8],[2027,2,3,8],"Odair"],[[2027,2,3,8],[2027,2,8,8],"César"],[[2027,2,8,8],[2027,2,10,8],"Rita"],[[2027,2,10,8],[2027,2,12,8],"Cida"],[[2027,2,12,8],[2027,2,15,8],"Afrânio"],[[2027,2,15,8],[2027,2,17,8],"Odair"],[[2027,2,17,8],[2027,2,18,8],"Cida"],[[2027,2,18,8],[2027,2,23,8],"Gorete"],[[2027,2,23,8],[2027,2,24,8],"Rita"],[[2027,2,24,8],[2027,2,26,8],"Odair"],[[2027,2,26,8],[2027,3,1,8],"Afrânio"],[[2027,3,1,8],[2027,3,3,8],"Rita"],[[2027,3,3,8],[2027,3,5,8],"Cida"],[[2027,3,5,8],[2027,3,10,8],"César"],[[2027,3,10,8],[2027,3,12,8],"Odair"],[[2027,3,12,8],[2027,3,15,8],"Afrânio"],[[2027,3,15,8],[2027,3,17,8],"Rita"],[[2027,3,17,8],[2027,3,19,8],"Cida"],[[2027,3,19,8],[2027,3,20,8],"Odair"],[[2027,3,20,8],[2027,3,25,8],"Gorete"],[[2027,3,25,8],[2027,3,26,8],"Cida"],[[2027,3,26,8],[2027,3,29,8],"Afrânio"],[[2027,3,29,8],[2027,3,31,8],"Rita"],[[2027,3,31,8],[2027,4,2,8],"Odair"],[[2027,4,2,8],[2027,4,4,8],"Cida"],[[2027,4,4,8],[2027,4,9,8],"César"],[[2027,4,9,8],[2027,4,12,8],"Afrânio"],[[2027,4,12,8],[2027,4,14,8],"Rita"],[[2027,4,14,8],[2027,4,16,8],"Odair"],[[2027,4,16,8],[2027,4,19,8],"Rita"],[[2027,4,19,8],[2027,4,24,8],"Gorete"],[[2027,4,24,8],[2027,4,26,8],"Afrânio"],[[2027,4,26,8],[2027,4,28,8],"Odair"],[[2027,4,28,8],[2027,4,30,8],"Cida"],[[2027,4,30,8],[2027,5,3,8],"Odair"],[[2027,5,3,8],[2027,5,4,8],"Rita"],[[2027,5,4,8],[2027,5,9,8],"César"],[[2027,5,9,8],[2027,5,10,8],"Afrânio"],[[2027,5,10,8],[2027,5,12,8],"Rita"],[[2027,5,12,8],[2027,5,14,8],"Cida"],[[2027,5,14,8],[2027,5,17,8],"Odair"],[[2027,5,17,8],[2027,5,19,8],"Rita"],[[2027,5,19,8],[2027,5,24,8],"Gorete"],[[2027,5,24,8],[2027,5,26,8],"Rita"],[[2027,5,26,8],[2027,5,28,8],"Cida"],[[2027,5,28,8],[2027,5,31,8],"Odair"],[[2027,5,31,8],[2027,6,2,8],"Rita"],[[2027,6,2,8],[2027,6,3,8],"Cida"],[[2027,6,3,8],[2027,6,8,8],"César"],[[2027,6,8,8],[2027,6,9,8],"Odair"],[[2027,6,9,8],[2027,6,11,8],"Cida"],[[2027,6,11,8],[2027,6,14,8],"Rita"],[[2027,6,14,8],[2027,6,16,8],"Odair"],[[2027,6,16,8],[2027,6,18,8],"Cida"],[[2027,6,18,8],[2027,6,23,8],"Gorete"],[[2027,6,23,8],[2027,6,25,8],"Cida"],[[2027,6,25,8],[2027,6,28,8],"Odair"],[[2027,6,28,8],[2027,6,30,8],"Rita"],[[2027,6,30,8],[2027,7,2,8],"Cida"],[[2027,7,2,8],[2027,7,3,8],"Afrânio"],[[2027,7,3,8],[2027,7,8,8],"César"],[[2027,7,8,8],[2027,7,9,8],"Cida"],[[2027,7,9,8],[2027,7,12,8],"Rita"],[[2027,7,12,8],[2027,7,14,8],"Odair"],[[2027,7,14,8],[2027,7,16,8],"Cida"],[[2027,7,16,8],[2027,7,18,8],"Afrânio"],[[2027,7,18,8],[2027,7,23,8],"Gorete"],[[2027,7,23,8],[2027,7,26,8],"Cida"],[[2027,7,26,8],[2027,7,28,8],"Odair"],[[2027,7,28,8],[2027,7,30,8],"Cida"],[[2027,7,30,8],[2027,8,2,8],"Afrânio"],[[2027,8,2,8],[2027,8,7,8],"César"],[[2027,8,7,8],[2027,8,9,8],"Rita"],[[2027,8,9,8],[2027,8,11,8],"Odair"],[[2027,8,11,8],[2027,8,13,8],"Cida"],[[2027,8,13,8],[2027,8,16,8],"Afrânio"],[[2027,8,16,8],[2027,8,17,8],"Rita"],[[2027,8,17,8],[2027,8,22,8],"Gorete"],[[2027,8,22,8],[2027,8,23,8],"Cida"],[[2027,8,23,8],[2027,8,25,8],"Rita"],[[2027,8,25,8],[2027,8,27,8],"Odair"],[[2027,8,27,8],[2027,8,30,8],"Afrânio"],[[2027,8,30,8],[2027,9,1,8],"Rita"],[[2027,9,1,8],[2027,9,6,8],"César"],[[2027,9,6,8],[2027,9,8,8],"Odair"],[[2027,9,8,8],[2027,9,10,8],"Cida"],[[2027,9,10,8],[2027,9,13,8],"Afrânio"],[[2027,9,13,8],[2027,9,15,8],"Rita"],[[2027,9,15,8],[2027,9,16,8],"Cida"],[[2027,9,16,8],[2027,9,21,8],"Gorete"],[[2027,9,21,8],[2027,9,22,8],"Odair"],[[2027,9,22,8],[2027,9,24,8],"Cida"],[[2027,9,24,8],[2027,9,27,8],"Afrânio"],[[2027,9,27,8],[2027,9,29,8],"Odair"],[[2027,9,29,8],[2027,10,1,8],"Cida"],[[2027,10,1,8],[2027,10,6,8],"César"],[[2027,10,6,8],[2027,10,8,8],"Odair"],[[2027,10,8,8],[2027,10,11,8],"Afrânio"],[[2027,10,11,8],[2027,10,13,8],"Rita"],[[2027,10,13,8],[2027,10,15,8],"Cida"],[[2027,10,15,8],[2027,10,16,8],"Rita"],[[2027,10,16,8],[2027,10,21,8],"Gorete"],[[2027,10,21,8],[2027,10,22,8],"Odair"],[[2027,10,22,8],[2027,10,25,8],"Afrânio"],[[2027,10,25,8],[2027,10,27,8],"Rita"],[[2027,10,27,8],[2027,10,29,8],"Odair"],[[2027,10,29,8],[2027,10,31,8],"Cida"],[[2027,10,31,8],[2027,11,5,8],"César"],[[2027,11,5,8],[2027,11,8,8],"Afrânio"],[[2027,11,8,8],[2027,11,10,8],"Rita"],[[2027,11,10,8],[2027,11,12,8],"Odair"],[[2027,11,12,8],[2027,11,15,8],"Cida"],[[2027,11,15,8],[2027,11,20,8],"Gorete"],[[2027,11,20,8],[2027,11,22,8],"Afrânio"],[[2027,11,22,8],[2027,11,24,8],"Rita"],[[2027,11,24,8],[2027,11,26,8],"Odair"],[[2027,11,26,8],[2027,11,29,8],"Rita"],[[2027,11,29,8],[2027,11,30,8],"Odair"],[[2027,11,30,8],[2027,12,5,8],"César"],[[2027,12,5,8],[2027,12,6,8],"Afrânio"],[[2027,12,6,8],[2027,12,8,8],"Odair"],[[2027,12,8,8],[2027,12,10,8],"Cida"],[[2027,12,10,8],[2027,12,13,8],"Odair"],[[2027,12,13,8],[2027,12,15,8],"Rita"],[[2027,12,15,8],[2027,12,20,8],"Gorete"],[[2027,12,20,8],[2027,12,22,8],"Rita"],[[2027,12,22,8],[2027,12,24,8],"Cida"],[[2027,12,24,8],[2027,12,27,8],"Odair"],[[2027,12,27,8],[2027,12,29,8],"Rita"],[[2027,12,29,8],[2027,12,30,8],"Cida"],[[2027,12,30,8],[2028,1,1,0],"César"]];
+const PEOPLE={
+  "César":{full:"Almir César",c:"#1d4ed8",bg:"#dbeafe",rule:"120h a cada 30 dias"},
+  "Gorete":{full:"Maria Goretti",c:"#7e22ce",bg:"#f3e8ff",rule:"120h a cada 30 dias"},
+  "Afrânio":{full:"Afrânio",c:"#15803d",bg:"#dcfce7",rule:"Fins de semana alternados"},
+  "Rita":{full:"Rita",c:"#be123c",bg:"#ffe4e6",rule:"Segunda a quarta + rodízio de fins de semana"},
+  "Cida":{full:"Cida (Vera Aparecida)",c:"#c2410c",bg:"#ffedd5",rule:"Quarta a sexta + rodízio de fins de semana"},
+  "Odair":{full:"Odair",c:"#a16207",bg:"#fef9c3",rule:"Coringa + rodízio de fins de semana"}
+};
+const ORDER=Object.keys(PEOPLE);
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const mk=a=>new Date(a[0],a[1]-1,a[2],a[3]);
+const S=RAW.map((r,i)=>({s:mk(r[0]),e:mk(r[1]),p:r[2],i}));
+S.forEach((x,i)=>{x.prev=i>0?S[i-1].p:null;x.next=i<S.length-1?S[i+1].p:null});
+const YEAR=2027, START=S[0].s, END=S[S.length-1].e;
+const now=new Date();
+const pad=n=>String(n).padStart(2,"0");
+const hh=d=>pad(d.getHours())+":00";
+const dshort=d=>`${DS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+const dlong=d=>`${DL[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+const hours=x=>Math.round((x.e-x.s)/36e5);
+const sameDay=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const pill=p=>p?`<span class="pill" style="background:${PEOPLE[p].c}">${p}</span>`:`<span class="mut">escala de ${YEAR-1}</span>`;
+const pillN=p=>p?pill(p):`<span class="mut">escala de ${YEAR+1}</span>`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function defaultMonth(){ if(now<START) return 0; if(now>=END) return 11; return now.getMonth(); }
+let state={view:"home",person:null,month:defaultMonth()};
+const main=document.getElementById("main"),title=document.getElementById("title"),sub=document.getElementById("subtitle"),back=document.getElementById("back");
+back.onclick=()=>go({view:"home"});
+function go(s){Object.assign(state,s);render();window.scrollTo(0,0);}
+function whoAt(t){return S.find(x=>x.s<=t&&t<x.e);}
+function statusLine(){
+  if(now<START){const d=Math.ceil((START-now)/864e5);return `A escala começa em ${dlong(START)} (faltam ${d} dias).`;}
+  if(now>=END) return "A escala de 2027 terminou.";
+  const c=whoAt(now);return `Agora: ${c.p} até ${dshort(c.e)} às ${hh(c.e)}.`;
+}
+function monthBar(){
+  return `<div class="monthbar"><button id="pm" ${state.month==0?"disabled":""}>‹</button>
+  <select id="ms">${MES.map((m,i)=>`<option value="${i}" ${i==state.month?"selected":""}>${m} / ${YEAR}</option>`).join("")}</select>
+  <button id="nm" ${state.month==11?"disabled":""}>›</button></div>`;
+}
+function bindMonth(){
+  document.getElementById("pm").onclick=()=>go({month:state.month-1});
+  document.getElementById("nm").onclick=()=>go({month:state.month+1});
+  document.getElementById("ms").onchange=e=>go({month:+e.target.value});
+}
+function home(){
+  back.classList.add("hidden");title.textContent="Escala de Cuidados 2027";sub.textContent=statusLine();
+  const last=store.get("pessoa");
+  main.innerHTML=`<div class="card"><h2>Quem é você?</h2><div class="names">${ORDER.map(p=>`<button class="nbtn" data-p="${p}" style="background:${PEOPLE[p].c}">${p}${p==last?" ✓":""}</button>`).join("")}</div>
+  <button class="gbtn" id="geral">📅 Ver a escala geral</button></div>
+  ${nowCard()}
+  <p class="note">Trocas sempre às 08:00. Toque no seu nome para ver seus plantões.</p>`;
+  main.querySelectorAll(".nbtn").forEach(b=>b.onclick=()=>{store.set("pessoa",b.dataset.p);go({view:"person",person:b.dataset.p});});
+  document.getElementById("geral").onclick=()=>go({view:"geral"});
+}
+function nowCard(){
+  if(now<START||now>=END){
+    const f=S[0];return `<div class="card"><h2>Primeiro plantão</h2>${pill(f.p)} entra ${dlong(f.s)} às ${hh(f.s)}</div>`;
+  }
+  const c=whoAt(now),n=S[c.i+1];
+  return `<div class="card"><h2>Agora</h2><div class="row"><span>De plantão</span><span>${pill(c.p)}</span></div>
+  <div class="row"><span>Até</span><b>${dlong(c.e)} às ${hh(c.e)}</b></div>
+  <div class="row"><span>Depois vem</span><span>${pillN(n&&n.p)}</span></div></div>`;
+}
+function shiftCard(x,label){
+  const P=PEOPLE[x.p];const isNow=x.s<=now&&now<x.e;
+  return `<div class="shift ${isNow?"now":""}" style="border-color:${P.c}">
+   <div class="t">▶ Entra ${dlong(x.s)} às ${hh(x.s)}${isNow?'<span class="badge">AGORA</span>':""}${label?`<span class="badge">${label}</span>`:""}</div>
+   <div class="t">◀ Sai ${dlong(x.e)} às ${hh(x.e)} <span class="mut">(${hours(x)}h)</span></div>
+   <div class="s">Recebe de ${pill(x.prev)} &nbsp;·&nbsp; Passa para ${pillN(x.next)}</div></div>`;
+}
+function person(){
+  const p=state.person,P=PEOPLE[p];
+  back.classList.remove("hidden");title.textContent=P.full;sub.textContent=P.rule;
+  document.querySelector("header").style.background=P.c;
+  const mine=S.filter(x=>x.p==p);
+  const cur=mine.find(x=>x.s<=now&&now<x.e);
+  const nxt=mine.find(x=>x.s>now);
+  const total=mine.reduce((a,x)=>a+(Math.min(x.e,new Date(YEAR+1,0,1))-Math.max(x.s,new Date(YEAR,0,1)))/36e5,0);
+  let top="";
+  if(cur) top+=`<div class="card"><h2>Você está de plantão agora</h2>${shiftCard(cur)}</div>`;
+  if(nxt){const d=Math.ceil((nxt.s-now)/864e5);top+=`<div class="card"><h2>Próximo plantão · em ${d} ${d==1?"dia":"dias"}</h2>${shiftCard(nxt)}</div>`;}
+  const m=state.month,first=new Date(YEAR,m,1),last=new Date(YEAR,m+1,1);
+  const inM=mine.filter(x=>x.s<last&&x.e>first);
+  // calendar
+  let cal=["D","S","T","Q","Q","S","S"].map(h=>`<div class="h">${h}</div>`).join("");
+  for(let i=0;i<first.getDay();i++) cal+="<div></div>";
+  for(let d=1;d<=new Date(YEAR,m+1,0).getDate();d++){
+    const a=new Date(YEAR,m,d),b=new Date(YEAR,m,d+1);
+    const segs=inM.filter(x=>x.s<b&&x.e>a);
+    const full=segs.some(x=>x.s<=a&&x.e>=b);
+    const isNext=nxt&&sameDay(nxt.s,a);
+    let st="",cls="d";
+    if(full){cls+=" on";st=`background:${P.c}`}
+    else if(segs.length){cls+=" part";st=`background:linear-gradient(135deg,${P.bg} 50%,${P.c} 50%);color:${P.c}`}
+    if(sameDay(a,now)) cls+=" today";
+    if(isNext&&full) cls+=" next";
+    cal+=`<div class="${cls}" style="${st}">${d}</div>`;
+  }
+  main.innerHTML=top+`<div class="card">${monthBar()}<div class="cal">${cal}</div>
+   <div class="legend mut" style="font-size:12px;margin-top:8px"><span><b style="color:${P.c}">■</b> dia inteiro</span><span><b style="color:${P.c}">◩</b> parte do dia</span><span>▢ contorno = hoje</span></div></div>
+   <div class="card"><h2>Plantões em ${MES[m]} (${inM.length})</h2>${inM.length?inM.map(x=>shiftCard(x,nxt&&x===nxt?"PRÓXIMO":"")).join(""):'<p class="mut">Nenhum plantão neste mês.</p>'}</div>
+   <p class="note">Total em ${YEAR}: ${Math.round(total)}h em ${mine.length} plantões.</p>`;
+  bindMonth();
+}
+function geral(){
+  back.classList.remove("hidden");title.textContent="Escala geral";sub.textContent=statusLine();
+  const m=state.month,n=new Date(YEAR,m+1,0).getDate();
+  let rows="";
+  for(let d=1;d<=n;d++){
+    const a=new Date(YEAR,m,d),b=new Date(YEAR,m,d+1);
+    const segs=S.filter(x=>x.s<b&&x.e>a);
+    const chips=segs.map(x=>{
+      const P=PEOPLE[x.p];const s=x.s>a?x.s.getHours():0,e=x.e<b?x.e.getHours():24;
+      const txt=(s==0&&e==24)?"dia todo":(s==0?`até ${pad(e)}h`:(e==24?`a partir ${pad(s)}h`:`${pad(s)}h–${pad(e)}h`));
+      return `<span class="chip" style="background:${P.bg};color:${P.c}">${x.p} · ${txt}</span>`;
+    }).join("");
+    const t=sameDay(a,now);
+    rows+=`<div class="day ${t?"today":""}" ${t?'id="hoje"':""}><div class="dt">${pad(d)}/${pad(m+1)}<small>${DL[a.getDay()]}${t?" · hoje":""}</small></div><div class="who">${chips}</div></div>`;
+  }
+  main.innerHTML=nowCard()+`<div class="card">${monthBar()}${rows}</div>
+   <div class="card"><h2>Legenda</h2><div class="legend">${ORDER.map(p=>`<span class="chip" style="background:${PEOPLE[p].bg};color:${PEOPLE[p].c}">${p} — ${PEOPLE[p].rule}</span>`).join("")}</div></div>`;
+  bindMonth();
+  const h=document.getElementById("hoje");if(h) setTimeout(()=>h.scrollIntoView({block:"center"}),50);
+}
+function render(){
+  document.querySelector("header").style.background="";
+  ({home,person,geral})[state.view]();
+}
+render();
+</script>
+</body>
+</html>
