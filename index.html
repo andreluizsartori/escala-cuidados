@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e293b">
 <title>Escala de Cuidados 2027</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escala">
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--dark:#1e293b}
 *{box-sizing:border-box}
@@ -49,6 +55,8 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .badge{font-size:11px;background:#0f172a;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .hidden{display:none}
+.ibtn{width:100%;margin-top:10px;border:0;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+.ihelp{margin-top:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
 .note{font-size:12px;color:var(--mut);text-align:center;margin:16px 0 30px}
 </style>
 </head>
@@ -112,12 +120,31 @@ function home(){
   back.classList.add("hidden");title.textContent="Escala de Cuidados 2027";sub.textContent=statusLine();
   const last=store.get("pessoa");
   main.innerHTML=`<div class="card"><h2>Quem é você?</h2><div class="names">${ORDER.map(p=>`<button class="nbtn" data-p="${p}" style="background:${PEOPLE[p].c}">${p}${p==last?" ✓":""}</button>`).join("")}</div>
-  <button class="gbtn" id="geral">📅 Ver a escala geral</button></div>
+  <button class="gbtn" id="geral">📅 Ver a escala geral</button>
+  ${installed()?"":`<button class="ibtn" id="inst">📲 Baixar aplicativo</button><div class="ihelp hidden" id="ihelp"></div>`}</div>
   ${nowCard()}
   <p class="note">Trocas sempre às 08:00. Toque no seu nome para ver seus plantões.</p>`;
   main.querySelectorAll(".nbtn").forEach(b=>b.onclick=()=>{store.set("pessoa",b.dataset.p);go({view:"person",person:b.dataset.p});});
   document.getElementById("geral").onclick=()=>go({view:"geral"});
+  const ib=document.getElementById("inst");if(ib) ib.onclick=install;
 }
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;if(state.view=="home")render();});
+function installed(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
+async function install(){
+  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;if(r.outcome=="accepted")render();return;}
+  const ua=navigator.userAgent,h=document.getElementById("ihelp");
+  const ios=/iPhone|iPad|iPod/.test(ua)||(ua.includes("Mac")&&"ontouchend" in document);
+  if(ios) h.innerHTML=/CriOS|FxiOS|EdgiOS/.test(ua)
+    ?"No iPhone, abra este link no <b>Safari</b>. Depois toque em <b>Compartilhar</b> (quadrado com seta ↑) e em <b>Adicionar à Tela de Início</b>."
+    :"Toque em <b>Compartilhar</b> (quadrado com seta ↑, embaixo da tela) e depois em <b>Adicionar à Tela de Início</b>.";
+  else if(/SamsungBrowser/.test(ua)) h.innerHTML="Toque no menu <b>☰</b> e depois em <b>Adicionar página a</b> → <b>Tela inicial</b>.";
+  else if(/Android/.test(ua)) h.innerHTML="Toque no menu <b>⋮</b> (canto de cima) e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>. Se a opção não aparecer, espere alguns segundos com a página aberta e tente de novo.";
+  else h.innerHTML="No computador, clique no ícone de instalar na barra de endereço do Chrome ou Edge (monitor com seta ↓).";
+  h.classList.remove("hidden");
+}
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 function nowCard(){
   if(now<START||now>=END){
     const f=S[0];return `<div class="card"><h2>Primeiro plantão</h2>${pill(f.p)} entra ${dlong(f.s)} às ${hh(f.s)}</div>`;
