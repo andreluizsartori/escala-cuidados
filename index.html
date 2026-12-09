@@ -55,6 +55,8 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .badge{font-size:11px;background:#0f172a;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .hidden{display:none}
+.pdfrow{display:flex;gap:10px;margin-top:12px}.pdfrow .gbtn{margin-top:0;flex:1;padding:15px 6px}
+.gbtn.wa{border-color:#25d366;background:#25d366;color:#fff}
 .gbtn.pdf{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 .ibtn{width:100%;margin-top:10px;border:0;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
 .ihelp{margin-top:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
@@ -124,7 +126,7 @@ function home(){
   const last=store.get("pessoa");
   main.innerHTML=`<div class="card"><h2>Quem é você?</h2><div class="names">${ORDER.map(p=>`<button class="nbtn" data-p="${p}" style="background:${PEOPLE[p].c}">${p}${p==last?" ✓":""}</button>`).join("")}</div>
   <button class="gbtn" id="geral">📅 Ver a escala geral</button>
-  <a class="gbtn pdf" href="escala.pdf" download="Escala de Cuidados.pdf">📄 Baixar escala em PDF</a>
+  <div class="pdfrow"><a class="gbtn pdf" href="escala.pdf" download="Escala de Cuidados.pdf">📄 Baixar PDF</a><button class="gbtn wa" onclick="shareWA()">💬 WhatsApp</button></div>
   ${installed()?"":`<button class="ibtn" id="inst">📲 Baixar aplicativo</button><div class="ihelp hidden" id="ihelp"></div>`}</div>
   ${nowCard()}
   <p class="note">Cada um fica 24h, das 8h às 8h do dia seguinte. O César entra às 20h e sai às 8h. Toque no seu nome para ver seus plantões.</p>`;
@@ -216,13 +218,23 @@ function geral(){
     rows+=`<div class="day ${t?"today":""}" ${t?'id="hoje"':""}><div class="dt">${pad(d)}/${pad(m+1)}<small>${DL[a.getDay()]}${t?" · hoje":""}</small></div><div class="who">${chips}</div></div>`;
   }
   main.innerHTML=nowCard()+`<div class="card">${monthBar()}${rows}</div>
-   <a class="gbtn pdf" href="escala.pdf" download="Escala de Cuidados.pdf" style="margin:0 0 12px">📄 Baixar escala em PDF</a><div class="card"><h2>Legenda</h2><div class="legend">${ORDER.map(p=>`<span class="chip" style="background:${PEOPLE[p].bg};color:${PEOPLE[p].c}">${p} — ${PEOPLE[p].rule}</span>`).join("")}</div></div>`;
+   <div class="pdfrow" style="margin:0 0 12px"><a class="gbtn pdf" href="escala.pdf" download="Escala de Cuidados.pdf">📄 Baixar PDF</a><button class="gbtn wa" onclick="shareWA()">💬 WhatsApp</button></div><div class="card"><h2>Legenda</h2><div class="legend">${ORDER.map(p=>`<span class="chip" style="background:${PEOPLE[p].bg};color:${PEOPLE[p].c}">${p} — ${PEOPLE[p].rule}</span>`).join("")}</div></div>`;
   bindMonth();
   const h=document.getElementById("hoje");if(h) setTimeout(()=>h.scrollIntoView({block:"center"}),50);
 }
 function render(){
   document.querySelector("header").style.background="";
   ({home,person,geral})[state.view]();
+}
+async function shareWA(){
+  const url=new URL("escala.pdf",location.href).href;
+  const txt="Escala de Cuidados da família (PDF): "+url;
+  try{
+    const r=await fetch("escala.pdf");const b=await r.blob();
+    const f=new File([b],"Escala de Cuidados.pdf",{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Escala de Cuidados",text:"Escala de Cuidados da família"});return;}
+  }catch(e){if(e&&e.name==="AbortError")return;}
+  location.href="https://wa.me/?text="+encodeURIComponent(txt);
 }
 render();
 </script>
