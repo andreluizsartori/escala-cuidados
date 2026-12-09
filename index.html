@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e293b">
-<title>Escala de Cuidados 2027</title>
+<title>Escala de Cuidados</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,19 +63,19 @@ main{max-width:640px;margin:0 auto;padding:14px}
 <body>
 <header>
   <button class="back hidden" id="back">‹ Voltar</button>
-  <h1 id="title">Escala de Cuidados 2027</h1>
+  <h1 id="title">Escala de Cuidados</h1>
   <div class="sub" id="subtitle"></div>
 </header>
 <main id="main"></main>
 <script>
-const RAW=[[[2027,1,1,0],[2027,1,1,20],"Goreti"],[[2027,1,1,20],[2027,1,4,8],"Afrânio"],[[2027,1,4,8],[2027,1,9,8],"César"],[[2027,1,9,8],[2027,1,11,8],"Cida"],[[2027,1,11,8],[2027,1,13,14],"Odair"],[[2027,1,13,14],[2027,1,15,20],"Rita"],[[2027,1,15,20],[2027,1,18,8],"Afrânio"],[[2027,1,18,8],[2027,1,20,14],"Cida",1],[[2027,1,20,14],[2027,1,22,20],"Goreti"],[[2027,1,22,20],[2027,1,25,8],"Cida"],[[2027,1,25,8],[2027,1,27,14],"Odair"],[[2027,1,27,14],[2027,1,29,20],"Rita"],[[2027,1,29,20],[2027,2,1,8],"Afrânio"],[[2027,2,1,8],[2027,2,3,8],"Rita",1],[[2027,2,3,8],[2027,2,8,8],"César"],[[2027,2,8,8],[2027,2,10,14],"Odair"],[[2027,2,10,14],[2027,2,12,20],"Goreti"],[[2027,2,12,20],[2027,2,15,8],"Cida"],[[2027,2,15,8],[2027,2,17,14],"Afrânio",1],[[2027,2,17,14],[2027,2,19,20],"Rita"],[[2027,2,19,20],[2027,2,22,8],"Afrânio"],[[2027,2,22,8],[2027,2,24,14],"Odair"],[[2027,2,24,14],[2027,2,26,20],"Goreti"],[[2027,2,26,20],[2027,3,1,8],"Cida"],[[2027,3,1,8],[2027,3,3,14],"Goreti",1],[[2027,3,3,14],[2027,3,5,8],"Rita"],[[2027,3,5,8],[2027,3,10,8],"César"],[[2027,3,10,8],[2027,3,12,20],"Goreti"],[[2027,3,12,20],[2027,3,15,8],"Afrânio"],[[2027,3,15,8],[2027,3,17,14],"Odair",1],[[2027,3,17,14],[2027,3,19,20],"Rita"],[[2027,3,19,20],[2027,3,22,8],"Cida"],[[2027,3,22,8],[2027,3,24,14],"Odair"],[[2027,3,24,14],[2027,3,26,20],"Goreti"],[[2027,3,26,20],[2027,3,29,8],"Afrânio"],[[2027,3,29,8],[2027,3,31,14],"Cida",1],[[2027,3,31,14],[2027,4,2,20],"Rita"],[[2027,4,2,20],[2027,4,4,8],"Cida"],[[2027,4,4,8],[2027,4,9,8],"César"],[[2027,4,9,8],[2027,4,12,8],"Afrânio"],[[2027,4,12,8],[2027,4,14,14],"Rita",1],[[2027,4,14,14],[2027,4,16,20],"Goreti"],[[2027,4,16,20],[2027,4,19,8],"Cida"],[[2027,4,19,8],[2027,4,21,14],"Odair"],[[2027,4,21,14],[2027,4,23,20],"Rita"],[[2027,4,23,20],[2027,4,26,8],"Afrânio"],[[2027,4,26,8],[2027,4,28,14],"Odair",1],[[2027,4,28,14],[2027,4,30,20],"Goreti"],[[2027,4,30,20],[2027,5,3,8],"Cida"],[[2027,5,3,8],[2027,5,4,8],"Odair"],[[2027,5,4,8],[2027,5,9,8],"César"],[[2027,5,9,8],[2027,5,10,8],"Afrânio"],[[2027,5,10,8],[2027,5,12,14],"Goreti",1],[[2027,5,12,14],[2027,5,14,20],"Rita"],[[2027,5,14,20],[2027,5,17,8],"Cida"],[[2027,5,17,8],[2027,5,19,14],"Odair"],[[2027,5,19,14],[2027,5,21,20],"Goreti"],[[2027,5,21,20],[2027,5,24,8],"Afrânio"],[[2027,5,24,8],[2027,5,26,14],"Cida",1],[[2027,5,26,14],[2027,5,28,20],"Rita"],[[2027,5,28,20],[2027,5,31,8],"Cida"],[[2027,5,31,8],[2027,6,2,14],"Odair"],[[2027,6,2,14],[2027,6,3,8],"Goreti"],[[2027,6,3,8],[2027,6,8,8],"César"],[[2027,6,8,8],[2027,6,9,14],"Afrânio",1],[[2027,6,9,14],[2027,6,11,20],"Rita"],[[2027,6,11,20],[2027,6,14,8],"Afrânio"],[[2027,6,14,8],[2027,6,16,14],"Odair"],[[2027,6,16,14],[2027,6,18,20],"Goreti"],[[2027,6,18,20],[2027,6,21,8],"Cida"],[[2027,6,21,8],[2027,6,23,14],"Odair",1],[[2027,6,23,14],[2027,6,25,20],"Rita"],[[2027,6,25,20],[2027,6,28,8],"Afrânio"],[[2027,6,28,8],[2027,6,30,14],"Odair"],[[2027,6,30,14],[2027,7,3,8],"Goreti"],[[2027,7,3,8],[2027,7,8,8],"César"],[[2027,7,8,8],[2027,7,9,20],"Rita"],[[2027,7,9,20],[2027,7,12,8],"Cida"],[[2027,7,12,8],[2027,7,14,14],"Odair"],[[2027,7,14,14],[2027,7,16,20],"Goreti"],[[2027,7,16,20],[2027,7,19,8],"Afrânio"],[[2027,7,19,8],[2027,7,21,14],"Goreti",1],[[2027,7,21,14],[2027,7,23,20],"Rita"],[[2027,7,23,20],[2027,7,26,8],"Cida"],[[2027,7,26,8],[2027,7,28,14],"Odair"],[[2027,7,28,14],[2027,7,30,20],"Goreti"],[[2027,7,30,20],[2027,8,2,8],"Afrânio"],[[2027,8,2,8],[2027,8,7,8],"César"],[[2027,8,7,8],[2027,8,9,8],"Cida"],[[2027,8,9,8],[2027,8,11,14],"Odair"],[[2027,8,11,14],[2027,8,13,20],"Rita"],[[2027,8,13,20],[2027,8,16,8],"Afrânio"],[[2027,8,16,8],[2027,8,18,14],"Rita",1],[[2027,8,18,14],[2027,8,20,20],"Goreti"],[[2027,8,20,20],[2027,8,23,8],"Cida"],[[2027,8,23,8],[2027,8,25,14],"Odair"],[[2027,8,25,14],[2027,8,27,20],"Rita"],[[2027,8,27,20],[2027,8,30,8],"Afrânio"],[[2027,8,30,8],[2027,9,1,8],"Cida",1],[[2027,9,1,8],[2027,9,6,8],"César"],[[2027,9,6,8],[2027,9,8,14],"Odair"],[[2027,9,8,14],[2027,9,10,20],"Goreti"],[[2027,9,10,20],[2027,9,13,8],"Afrânio"],[[2027,9,13,8],[2027,9,15,14],"Odair",1],[[2027,9,15,14],[2027,9,17,20],"Rita"],[[2027,9,17,20],[2027,9,20,8],"Cida"],[[2027,9,20,8],[2027,9,22,14],"Odair"],[[2027,9,22,14],[2027,9,24,20],"Goreti"],[[2027,9,24,20],[2027,9,27,8],"Afrânio"],[[2027,9,27,8],[2027,9,29,14],"Goreti",1],[[2027,9,29,14],[2027,10,1,8],"Rita"],[[2027,10,1,8],[2027,10,6,8],"César"],[[2027,10,6,8],[2027,10,8,20],"Rita"],[[2027,10,8,20],[2027,10,11,8],"Cida"],[[2027,10,11,8],[2027,10,13,14],"Afrânio",1],[[2027,10,13,14],[2027,10,15,20],"Goreti"],[[2027,10,15,20],[2027,10,18,8],"Afrânio"],[[2027,10,18,8],[2027,10,20,14],"Odair"],[[2027,10,20,14],[2027,10,22,20],"Rita"],[[2027,10,22,20],[2027,10,25,8],"Cida"],[[2027,10,25,8],[2027,10,27,14],"Rita",1],[[2027,10,27,14],[2027,10,29,20],"Goreti"],[[2027,10,29,20],[2027,10,31,8],"Afrânio"],[[2027,10,31,8],[2027,11,5,8],"César"],[[2027,11,5,8],[2027,11,8,8],"Cida"],[[2027,11,8,8],[2027,11,10,14],"Afrânio",1],[[2027,11,10,14],[2027,11,12,20],"Rita"],[[2027,11,12,20],[2027,11,15,8],"Afrânio"],[[2027,11,15,8],[2027,11,17,14],"Odair"],[[2027,11,17,14],[2027,11,19,20],"Goreti"],[[2027,11,19,20],[2027,11,22,8],"Cida"],[[2027,11,22,8],[2027,11,24,14],"Odair",1],[[2027,11,24,14],[2027,11,26,20],"Rita"],[[2027,11,26,20],[2027,11,29,8],"Afrânio"],[[2027,11,29,8],[2027,11,30,8],"Odair"],[[2027,11,30,8],[2027,12,5,8],"César"],[[2027,12,5,8],[2027,12,6,8],"Cida"],[[2027,12,6,8],[2027,12,8,14],"Rita",1],[[2027,12,8,14],[2027,12,10,20],"Goreti"],[[2027,12,10,20],[2027,12,13,8],"Cida"],[[2027,12,13,8],[2027,12,15,14],"Odair"],[[2027,12,15,14],[2027,12,17,20],"Goreti"],[[2027,12,17,20],[2027,12,20,8],"Afrânio"],[[2027,12,20,8],[2027,12,22,14],"Goreti",1],[[2027,12,22,14],[2027,12,24,20],"Rita"],[[2027,12,24,20],[2027,12,27,8],"Cida"],[[2027,12,27,8],[2027,12,29,14],"Odair"],[[2027,12,29,14],[2027,12,30,8],"Goreti"],[[2027,12,30,8],[2028,1,1,0],"César"]];
+const RAW=[[[2026,11,2,7],[2026,11,3,7],"Rita"],[[2026,11,3,7],[2026,11,4,7],"Odair"],[[2026,11,4,7],[2026,11,5,7],"Goreti"],[[2026,11,5,7],[2026,11,5,19],"Afrânio"],[[2026,11,5,19],[2026,11,8,7],"César"],[[2026,11,8,7],[2026,11,9,7],"Goreti"],[[2026,11,9,7],[2026,11,10,7],"Rita"],[[2026,11,10,7],[2026,11,11,7],"Odair"],[[2026,11,11,7],[2026,11,12,7],"Goreti"],[[2026,11,12,7],[2026,11,13,7],"Afrânio"],[[2026,11,13,7],[2026,11,14,7],"Cida"],[[2026,11,14,7],[2026,11,16,7],"Afrânio"],[[2026,11,16,7],[2026,11,17,7],"Rita"],[[2026,11,17,7],[2026,11,18,7],"Odair"],[[2026,11,18,7],[2026,11,19,7],"Goreti"],[[2026,11,19,7],[2026,11,20,7],"Afrânio"],[[2026,11,20,7],[2026,11,20,19],"Cida"],[[2026,11,20,19],[2026,11,23,7],"César"],[[2026,11,23,7],[2026,11,24,7],"Rita"],[[2026,11,24,7],[2026,11,25,7],"Odair"],[[2026,11,25,7],[2026,11,26,7],"Goreti"],[[2026,11,26,7],[2026,11,27,7],"Afrânio"],[[2026,11,27,7],[2026,11,28,7],"Cida"],[[2026,11,28,7],[2026,12,1,7],"Rita"],[[2026,12,1,7],[2026,12,2,7],"Odair"],[[2026,12,2,7],[2026,12,3,7],"Goreti"],[[2026,12,3,7],[2026,12,4,7],"Afrânio"],[[2026,12,4,7],[2026,12,5,7],"Cida"],[[2026,12,5,7],[2026,12,5,19],"Odair"],[[2026,12,5,19],[2026,12,8,7],"César"],[[2026,12,8,7],[2026,12,9,7],"Odair"],[[2026,12,9,7],[2026,12,10,7],"Goreti"],[[2026,12,10,7],[2026,12,11,7],"Afrânio"],[[2026,12,11,7],[2026,12,12,7],"Cida"],[[2026,12,12,7],[2026,12,14,7],"Goreti"],[[2026,12,14,7],[2026,12,15,7],"Rita"],[[2026,12,15,7],[2026,12,16,7],"Odair"],[[2026,12,16,7],[2026,12,17,7],"Goreti"],[[2026,12,17,7],[2026,12,18,7],"Afrânio"],[[2026,12,18,7],[2026,12,19,7],"Cida"],[[2026,12,19,7],[2026,12,20,19],"Afrânio"],[[2026,12,20,19],[2026,12,23,7],"César"],[[2026,12,23,7],[2026,12,24,7],"Goreti"],[[2026,12,24,7],[2026,12,25,7],"Afrânio"],[[2026,12,25,7],[2026,12,28,7],"Cida"],[[2026,12,28,7],[2026,12,29,7],"Rita"],[[2026,12,29,7],[2026,12,30,7],"Odair"],[[2026,12,30,7],[2026,12,31,7],"Goreti"],[[2026,12,31,7],[2027,1,1,7],"Afrânio"],[[2027,1,1,7],[2027,1,2,7],"Cida"],[[2027,1,2,7],[2027,1,4,7],"Rita"],[[2027,1,4,7],[2027,1,4,19],"Odair"],[[2027,1,4,19],[2027,1,7,7],"César"],[[2027,1,7,7],[2027,1,9,7],"Afrânio"],[[2027,1,9,7],[2027,1,12,7],"Odair"],[[2027,1,12,7],[2027,1,14,7],"Goreti"],[[2027,1,14,7],[2027,1,16,7],"Cida"],[[2027,1,16,7],[2027,1,18,7],"Goreti"],[[2027,1,18,7],[2027,1,19,7],"Odair"],[[2027,1,19,7],[2027,1,19,19],"Rita"],[[2027,1,19,19],[2027,1,22,7],"César"],[[2027,1,22,7],[2027,1,25,7],"Afrânio"],[[2027,1,25,7],[2027,1,26,7],"Odair"],[[2027,1,26,7],[2027,1,28,7],"Goreti"],[[2027,1,28,7],[2027,2,1,7],"Cida"],[[2027,2,1,7],[2027,2,2,7],"Odair"],[[2027,2,2,7],[2027,2,3,19],"Rita"],[[2027,2,3,19],[2027,2,6,7],"César"],[[2027,2,6,7],[2027,2,8,7],"Rita"],[[2027,2,8,7],[2027,2,9,7],"Odair"],[[2027,2,9,7],[2027,2,11,7],"Goreti"],[[2027,2,11,7],[2027,2,13,7],"Cida"],[[2027,2,13,7],[2027,2,16,7],"Odair"],[[2027,2,16,7],[2027,2,18,7],"Rita"],[[2027,2,18,7],[2027,2,18,19],"Afrânio"],[[2027,2,18,19],[2027,2,21,7],"César"],[[2027,2,21,7],[2027,2,22,7],"Goreti"],[[2027,2,22,7],[2027,2,23,7],"Odair"],[[2027,2,23,7],[2027,2,25,7],"Goreti"],[[2027,2,25,7],[2027,2,27,7],"Cida"],[[2027,2,27,7],[2027,3,1,7],"Afrânio"],[[2027,3,1,7],[2027,3,2,7],"Odair"],[[2027,3,2,7],[2027,3,4,7],"Rita"],[[2027,3,4,7],[2027,3,5,19],"Afrânio"],[[2027,3,5,19],[2027,3,8,7],"César"],[[2027,3,8,7],[2027,3,9,7],"Odair"],[[2027,3,9,7],[2027,3,11,7],"Goreti"],[[2027,3,11,7],[2027,3,13,7],"Cida"],[[2027,3,13,7],[2027,3,15,7],"Rita"],[[2027,3,15,7],[2027,3,16,7],"Odair"],[[2027,3,16,7],[2027,3,18,7],"Rita"],[[2027,3,18,7],[2027,3,20,7],"Afrânio"],[[2027,3,20,7],[2027,3,20,19],"Odair"],[[2027,3,20,19],[2027,3,23,7],"César"],[[2027,3,23,7],[2027,3,25,7],"Goreti"],[[2027,3,25,7],[2027,3,27,7],"Cida"],[[2027,3,27,7],[2027,3,29,7],"Goreti"],[[2027,3,29,7],[2027,3,30,7],"Odair"],[[2027,3,30,7],[2027,4,1,7],"Rita"],[[2027,4,1,7],[2027,4,4,19],"Afrânio"],[[2027,4,4,19],[2027,4,7,7],"César"],[[2027,4,7,7],[2027,4,8,7],"Goreti"],[[2027,4,8,7],[2027,4,12,7],"Cida"],[[2027,4,12,7],[2027,4,13,7],"Odair"],[[2027,4,13,7],[2027,4,15,7],"Rita"],[[2027,4,15,7],[2027,4,17,7],"Afrânio"],[[2027,4,17,7],[2027,4,19,7],"Rita"],[[2027,4,19,7],[2027,4,19,19],"Odair"],[[2027,4,19,19],[2027,4,22,7],"César"],[[2027,4,22,7],[2027,4,24,7],"Cida"],[[2027,4,24,7],[2027,4,27,7],"Odair"],[[2027,4,27,7],[2027,4,29,7],"Rita"],[[2027,4,29,7],[2027,5,1,7],"Afrânio"],[[2027,5,1,7],[2027,5,3,7],"Goreti"],[[2027,5,3,7],[2027,5,4,7],"Odair"],[[2027,5,4,7],[2027,5,4,19],"Goreti"],[[2027,5,4,19],[2027,5,7,7],"César"],[[2027,5,7,7],[2027,5,8,7],"Cida"],[[2027,5,8,7],[2027,5,10,7],"Afrânio"],[[2027,5,10,7],[2027,5,11,7],"Odair"],[[2027,5,11,7],[2027,5,13,7],"Rita"],[[2027,5,13,7],[2027,5,15,7],"Afrânio"],[[2027,5,15,7],[2027,5,17,7],"Cida"],[[2027,5,17,7],[2027,5,18,7],"Odair"],[[2027,5,18,7],[2027,5,19,19],"Goreti"],[[2027,5,19,19],[2027,5,22,7],"César"],[[2027,5,22,7],[2027,5,24,7],"Rita"],[[2027,5,24,7],[2027,5,25,7],"Odair"],[[2027,5,25,7],[2027,5,27,7],"Rita"],[[2027,5,27,7],[2027,5,29,7],"Afrânio"],[[2027,5,29,7],[2027,6,1,7],"Odair"],[[2027,6,1,7],[2027,6,3,7],"Goreti"],[[2027,6,3,7],[2027,6,3,19],"Cida"],[[2027,6,3,19],[2027,6,6,7],"César"],[[2027,6,6,7],[2027,6,7,7],"Goreti"],[[2027,6,7,7],[2027,6,8,7],"Odair"],[[2027,6,8,7],[2027,6,10,7],"Rita"],[[2027,6,10,7],[2027,6,14,7],"Afrânio"],[[2027,6,14,7],[2027,6,15,7],"Odair"],[[2027,6,15,7],[2027,6,17,7],"Goreti"],[[2027,6,17,7],[2027,6,18,19],"Cida"],[[2027,6,18,19],[2027,6,21,7],"César"],[[2027,6,21,7],[2027,6,22,7],"Odair"],[[2027,6,22,7],[2027,6,24,7],"Rita"],[[2027,6,24,7],[2027,6,26,7],"Afrânio"],[[2027,6,26,7],[2027,6,28,7],"Rita"],[[2027,6,28,7],[2027,6,29,7],"Odair"],[[2027,6,29,7],[2027,7,1,7],"Goreti"],[[2027,7,1,7],[2027,7,3,7],"Cida"],[[2027,7,3,7],[2027,7,3,19],"Odair"],[[2027,7,3,19],[2027,7,6,7],"César"],[[2027,7,6,7],[2027,7,8,7],"Rita"],[[2027,7,8,7],[2027,7,10,7],"Afrânio"],[[2027,7,10,7],[2027,7,12,7],"Goreti"],[[2027,7,12,7],[2027,7,13,7],"Odair"],[[2027,7,13,7],[2027,7,15,7],"Goreti"],[[2027,7,15,7],[2027,7,17,7],"Cida"],[[2027,7,17,7],[2027,7,18,19],"Afrânio"],[[2027,7,18,19],[2027,7,21,7],"César"],[[2027,7,21,7],[2027,7,22,7],"Rita"],[[2027,7,22,7],[2027,7,24,7],"Afrânio"],[[2027,7,24,7],[2027,7,26,7],"Cida"],[[2027,7,26,7],[2027,7,27,7],"Odair"],[[2027,7,27,7],[2027,7,29,7],"Goreti"],[[2027,7,29,7],[2027,7,31,7],"Cida"],[[2027,7,31,7],[2027,8,2,7],"Rita"],[[2027,8,2,7],[2027,8,2,19],"Odair"],[[2027,8,2,19],[2027,8,5,7],"César"],[[2027,8,5,7],[2027,8,7,7],"Afrânio"],[[2027,8,7,7],[2027,8,10,7],"Odair"],[[2027,8,10,7],[2027,8,12,7],"Goreti"],[[2027,8,12,7],[2027,8,14,7],"Cida"],[[2027,8,14,7],[2027,8,16,7],"Goreti"],[[2027,8,16,7],[2027,8,17,7],"Odair"],[[2027,8,17,7],[2027,8,17,19],"Rita"],[[2027,8,17,19],[2027,8,20,7],"César"],[[2027,8,20,7],[2027,8,23,7],"Afrânio"],[[2027,8,23,7],[2027,8,24,7],"Odair"],[[2027,8,24,7],[2027,8,26,7],"Goreti"],[[2027,8,26,7],[2027,8,30,7],"Cida"],[[2027,8,30,7],[2027,8,31,7],"Odair"],[[2027,8,31,7],[2027,9,1,19],"Rita"],[[2027,9,1,19],[2027,9,4,7],"César"],[[2027,9,4,7],[2027,9,6,7],"Rita"],[[2027,9,6,7],[2027,9,7,7],"Odair"],[[2027,9,7,7],[2027,9,9,7],"Goreti"],[[2027,9,9,7],[2027,9,11,7],"Cida"],[[2027,9,11,7],[2027,9,14,7],"Odair"],[[2027,9,14,7],[2027,9,16,7],"Rita"],[[2027,9,16,7],[2027,9,16,19],"Afrânio"],[[2027,9,16,19],[2027,9,19,7],"César"],[[2027,9,19,7],[2027,9,20,7],"Goreti"],[[2027,9,20,7],[2027,9,21,7],"Odair"],[[2027,9,21,7],[2027,9,23,7],"Goreti"],[[2027,9,23,7],[2027,9,25,7],"Cida"],[[2027,9,25,7],[2027,9,27,7],"Afrânio"],[[2027,9,27,7],[2027,9,28,7],"Odair"],[[2027,9,28,7],[2027,9,30,7],"Rita"],[[2027,9,30,7],[2027,10,1,19],"Afrânio"],[[2027,10,1,19],[2027,10,4,7],"César"],[[2027,10,4,7],[2027,10,5,7],"Odair"],[[2027,10,5,7],[2027,10,7,7],"Goreti"],[[2027,10,7,7],[2027,10,9,7],"Cida"],[[2027,10,9,7],[2027,10,11,7],"Rita"],[[2027,10,11,7],[2027,10,12,7],"Odair"],[[2027,10,12,7],[2027,10,14,7],"Rita"],[[2027,10,14,7],[2027,10,16,7],"Afrânio"],[[2027,10,16,7],[2027,10,16,19],"Odair"],[[2027,10,16,19],[2027,10,19,7],"César"],[[2027,10,19,7],[2027,10,21,7],"Goreti"],[[2027,10,21,7],[2027,10,23,7],"Cida"],[[2027,10,23,7],[2027,10,25,7],"Goreti"],[[2027,10,25,7],[2027,10,26,7],"Odair"],[[2027,10,26,7],[2027,10,28,7],"Rita"],[[2027,10,28,7],[2027,10,31,19],"Afrânio"],[[2027,10,31,19],[2027,11,3,7],"César"],[[2027,11,3,7],[2027,11,4,7],"Goreti"],[[2027,11,4,7],[2027,11,8,7],"Cida"],[[2027,11,8,7],[2027,11,9,7],"Odair"],[[2027,11,9,7],[2027,11,11,7],"Rita"],[[2027,11,11,7],[2027,11,13,7],"Afrânio"],[[2027,11,13,7],[2027,11,15,7],"Rita"],[[2027,11,15,7],[2027,11,15,19],"Odair"],[[2027,11,15,19],[2027,11,18,7],"César"],[[2027,11,18,7],[2027,11,20,7],"Cida"],[[2027,11,20,7],[2027,11,23,7],"Odair"],[[2027,11,23,7],[2027,11,25,7],"Rita"],[[2027,11,25,7],[2027,11,27,7],"Afrânio"],[[2027,11,27,7],[2027,11,29,7],"Goreti"],[[2027,11,29,7],[2027,11,30,7],"Odair"],[[2027,11,30,7],[2027,11,30,19],"Goreti"],[[2027,11,30,19],[2027,12,3,7],"César"],[[2027,12,3,7],[2027,12,4,7],"Cida"],[[2027,12,4,7],[2027,12,6,7],"Afrânio"],[[2027,12,6,7],[2027,12,7,7],"Odair"],[[2027,12,7,7],[2027,12,9,7],"Rita"],[[2027,12,9,7],[2027,12,11,7],"Afrânio"],[[2027,12,11,7],[2027,12,13,7],"Cida"],[[2027,12,13,7],[2027,12,14,7],"Odair"],[[2027,12,14,7],[2027,12,15,19],"Goreti"],[[2027,12,15,19],[2027,12,18,7],"César"],[[2027,12,18,7],[2027,12,20,7],"Rita"],[[2027,12,20,7],[2027,12,21,7],"Odair"],[[2027,12,21,7],[2027,12,23,7],"Rita"],[[2027,12,23,7],[2027,12,25,7],"Afrânio"],[[2027,12,25,7],[2027,12,28,7],"Odair"],[[2027,12,28,7],[2027,12,30,7],"Goreti"],[[2027,12,30,7],[2027,12,30,19],"Cida"],[[2027,12,30,19],[2028,1,1,7],"César"]];
 const PEOPLE={
-  "César":{full:"Almir César",c:"#1d4ed8",bg:"#dbeafe",rule:"120h a cada 30 dias (datas mantidas)"},
-  "Goreti":{full:"Maria Goreti",c:"#7e22ce",bg:"#f3e8ff",rule:"Quarta 14h a sexta 20h, semanas alternadas com a Rita"},
-  "Rita":{full:"Rita",c:"#be123c",bg:"#ffe4e6",rule:"Quarta 14h a sexta 20h, semanas alternadas com a Goreti"},
-  "Odair":{full:"Odair",c:"#a16207",bg:"#fef9c3",rule:"Segunda 8h a quarta 14h, semana sim, semana não"},
-  "Afrânio":{full:"Afrânio",c:"#15803d",bg:"#dcfce7",rule:"Fins de semana alternados com a Cida (sexta 20h a segunda 8h)"},
-  "Cida":{full:"Cida (Vera Aparecida)",c:"#c2410c",bg:"#ffedd5",rule:"Fins de semana alternados com o Afrânio (sexta 20h a segunda 8h)"}
+  "César":{full:"Almir César",c:"#ca8a04",bg:"#fef9c3",rule:"60h a cada 15 dias (entra às 19h, sai às 7h)"},
+  "Rita":{full:"Rita",c:"#c2410c",bg:"#ffedd5",rule:"Terça e quarta, semana sim, semana não (alterna com a Goreti) + fins de semana em rodízio"},
+  "Odair":{full:"Odair",c:"#15803d",bg:"#dcfce7",rule:"Todas as segundas-feiras + fins de semana em rodízio"},
+  "Goreti":{full:"Maria Goreti",c:"#7e22ce",bg:"#f3e8ff",rule:"Terça e quarta, semana sim, semana não (alterna com a Rita) + fins de semana em rodízio"},
+  "Afrânio":{full:"Afrânio",c:"#1d4ed8",bg:"#dbeafe",rule:"Quinta e sexta, nas semanas da Rita + fins de semana em rodízio"},
+  "Cida":{full:"Vera Aparecida (Cida)",c:"#b45309",bg:"#fde68a",rule:"Quinta e sexta, nas semanas da Goreti + fins de semana em rodízio"}
 };
 const ORDER=Object.keys(PEOPLE);
 const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -84,7 +84,9 @@ const DL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const mk=a=>new Date(a[0],a[1]-1,a[2],a[3]);
 const S=RAW.map((r,i)=>({s:mk(r[0]),e:mk(r[1]),p:r[2],x:!!r[3],i}));
 S.forEach((x,i)=>{x.prev=i>0?S[i-1].p:null;x.next=i<S.length-1?S[i+1].p:null});
-const YEAR=2027, START=S[0].s, END=S[S.length-1].e;
+const START=S[0].s, END=S[S.length-1].e;
+const MONTHS=[];for(let d=new Date(START.getFullYear(),START.getMonth(),1);d<END;d=new Date(d.getFullYear(),d.getMonth()+1,1))MONTHS.push({y:d.getFullYear(),m:d.getMonth()});
+const YM=()=>MONTHS[state.month];
 const now=new Date();
 const pad=n=>String(n).padStart(2,"0");
 const hh=d=>pad(d.getHours())+":00";
@@ -92,10 +94,10 @@ const dshort=d=>`${DS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
 const dlong=d=>`${DL[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
 const hours=x=>Math.round((x.e-x.s)/36e5);
 const sameDay=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
-const pill=p=>p?`<span class="pill" style="background:${PEOPLE[p].c}">${p}</span>`:`<span class="mut">escala de ${YEAR-1}</span>`;
-const pillN=p=>p?pill(p):`<span class="mut">escala de ${YEAR+1}</span>`;
+const pill=p=>p?`<span class="pill" style="background:${PEOPLE[p].c}">${p}</span>`:`<span class="mut">início da escala</span>`;
+const pillN=p=>p?pill(p):`<span class="mut">fim da escala</span>`;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function defaultMonth(){ if(now<START) return 0; if(now>=END) return 11; return now.getMonth(); }
+function defaultMonth(){ if(now<START) return 0; if(now>=END) return MONTHS.length-1; return MONTHS.findIndex(x=>x.y==now.getFullYear()&&x.m==now.getMonth()); }
 let state={view:"home",person:null,month:defaultMonth()};
 const main=document.getElementById("main"),title=document.getElementById("title"),sub=document.getElementById("subtitle"),back=document.getElementById("back");
 back.onclick=()=>go({view:"home"});
@@ -103,13 +105,13 @@ function go(s){Object.assign(state,s);render();window.scrollTo(0,0);}
 function whoAt(t){return S.find(x=>x.s<=t&&t<x.e);}
 function statusLine(){
   if(now<START){const d=Math.ceil((START-now)/864e5);return `A escala começa em ${dlong(START)} (faltam ${d} dias).`;}
-  if(now>=END) return "A escala de 2027 terminou.";
+  if(now>=END) return "A escala terminou.";
   const c=whoAt(now);return `Agora: ${c.p} até ${dshort(c.e)} às ${hh(c.e)}.`;
 }
 function monthBar(){
   return `<div class="monthbar"><button id="pm" ${state.month==0?"disabled":""}>‹</button>
-  <select id="ms">${MES.map((m,i)=>`<option value="${i}" ${i==state.month?"selected":""}>${m} / ${YEAR}</option>`).join("")}</select>
-  <button id="nm" ${state.month==11?"disabled":""}>›</button></div>`;
+  <select id="ms">${MONTHS.map((x,i)=>`<option value="${i}" ${i==state.month?"selected":""}>${MES[x.m]} / ${x.y}</option>`).join("")}</select>
+  <button id="nm" ${state.month==MONTHS.length-1?"disabled":""}>›</button></div>`;
 }
 function bindMonth(){
   document.getElementById("pm").onclick=()=>go({month:state.month-1});
@@ -117,13 +119,13 @@ function bindMonth(){
   document.getElementById("ms").onchange=e=>go({month:+e.target.value});
 }
 function home(){
-  back.classList.add("hidden");title.textContent="Escala de Cuidados 2027";sub.textContent=statusLine();
+  back.classList.add("hidden");title.textContent="Escala de Cuidados";sub.textContent=statusLine();
   const last=store.get("pessoa");
   main.innerHTML=`<div class="card"><h2>Quem é você?</h2><div class="names">${ORDER.map(p=>`<button class="nbtn" data-p="${p}" style="background:${PEOPLE[p].c}">${p}${p==last?" ✓":""}</button>`).join("")}</div>
   <button class="gbtn" id="geral">📅 Ver a escala geral</button>
   ${installed()?"":`<button class="ibtn" id="inst">📲 Baixar aplicativo</button><div class="ihelp hidden" id="ihelp"></div>`}</div>
   ${nowCard()}
-  <p class="note">Trocas às 08:00, 14:00 e 20:00. "Extra" = turno de segunda a quarta que entra no rodízio de todos. Toque no seu nome para ver seus plantões.</p>`;
+  <p class="note">Cada um fica 24h, das 7h às 7h do dia seguinte. O César entra às 19h e sai às 7h. Toque no seu nome para ver seus plantões.</p>`;
   main.querySelectorAll(".nbtn").forEach(b=>b.onclick=()=>{store.set("pessoa",b.dataset.p);go({view:"person",person:b.dataset.p});});
   document.getElementById("geral").onclick=()=>go({view:"geral"});
   const ib=document.getElementById("inst");if(ib) ib.onclick=install;
@@ -168,11 +170,11 @@ function person(){
   const mine=S.filter(x=>x.p==p);
   const cur=mine.find(x=>x.s<=now&&now<x.e);
   const nxt=mine.find(x=>x.s>now);
-  const total=mine.reduce((a,x)=>a+(Math.min(x.e,new Date(YEAR+1,0,1))-Math.max(x.s,new Date(YEAR,0,1)))/36e5,0);
+  const TY=YM().y;const total=mine.reduce((a,x)=>a+Math.max(0,Math.min(x.e,new Date(TY+1,0,1))-Math.max(x.s,new Date(TY,0,1)))/36e5,0);const nTY=mine.filter(x=>x.s<new Date(TY+1,0,1)&&x.e>new Date(TY,0,1)).length;
   let top="";
   if(cur) top+=`<div class="card"><h2>Você está de plantão agora</h2>${shiftCard(cur)}</div>`;
   if(nxt){const d=Math.ceil((nxt.s-now)/864e5);top+=`<div class="card"><h2>Próximo plantão · em ${d} ${d==1?"dia":"dias"}</h2>${shiftCard(nxt)}</div>`;}
-  const m=state.month,first=new Date(YEAR,m,1),last=new Date(YEAR,m+1,1);
+  const {y:YEAR,m}=YM(),first=new Date(YEAR,m,1),last=new Date(YEAR,m+1,1);
   const inM=mine.filter(x=>x.s<last&&x.e>first);
   // calendar
   let cal=["D","S","T","Q","Q","S","S"].map(h=>`<div class="h">${h}</div>`).join("");
@@ -180,28 +182,29 @@ function person(){
   for(let d=1;d<=new Date(YEAR,m+1,0).getDate();d++){
     const a=new Date(YEAR,m,d),b=new Date(YEAR,m,d+1);
     const segs=inM.filter(x=>x.s<b&&x.e>a);
-    const full=segs.some(x=>x.s<=a&&x.e>=b);
+    const ov=segs.reduce((t,x)=>t+(Math.min(x.e,b)-Math.max(x.s,a))/36e5,0);
+    const full=ov>=12, starts=segs.some(x=>x.s>=a&&x.s<b);
     const isNext=nxt&&sameDay(nxt.s,a);
     let st="",cls="d";
     if(full){cls+=" on";st=`background:${P.c}`}
-    else if(segs.length){cls+=" part";st=`background:linear-gradient(135deg,${P.bg} 50%,${P.c} 50%);color:${P.c}`}
+    else if(starts){cls+=" part";st=`background:linear-gradient(135deg,${P.bg} 50%,${P.c} 50%);color:${P.c}`}
     if(sameDay(a,now)) cls+=" today";
     if(isNext&&full) cls+=" next";
     cal+=`<div class="${cls}" style="${st}">${d}</div>`;
   }
   main.innerHTML=top+`<div class="card">${monthBar()}<div class="cal">${cal}</div>
-   <div class="legend mut" style="font-size:12px;margin-top:8px"><span><b style="color:${P.c}">■</b> dia inteiro</span><span><b style="color:${P.c}">◩</b> parte do dia</span><span>▢ contorno = hoje</span></div></div>
+   <div class="legend mut" style="font-size:12px;margin-top:8px"><span><b style="color:${P.c}">■</b> plantão no dia</span><span><b style="color:${P.c}">◩</b> entra à noite</span><span>▢ contorno = hoje</span></div></div>
    <div class="card"><h2>Plantões em ${MES[m]} (${inM.length})</h2>${inM.length?inM.map(x=>shiftCard(x,nxt&&x===nxt?"PRÓXIMO":"")).join(""):'<p class="mut">Nenhum plantão neste mês.</p>'}</div>
-   <p class="note">Total em ${YEAR}: ${Math.round(total)}h em ${mine.length} plantões.</p>`;
+   <p class="note">Total em ${TY}: ${Math.round(total)}h em ${nTY} plantões.</p>`;
   bindMonth();
 }
 function geral(){
   back.classList.remove("hidden");title.textContent="Escala geral";sub.textContent=statusLine();
-  const m=state.month,n=new Date(YEAR,m+1,0).getDate();
+  const {y:YEAR,m}=YM(),n=new Date(YEAR,m+1,0).getDate();
   let rows="";
   for(let d=1;d<=n;d++){
     const a=new Date(YEAR,m,d),b=new Date(YEAR,m,d+1);
-    const segs=S.filter(x=>x.s<b&&x.e>a);
+    const segs=S.filter(x=>x.s<b&&x.e>a&&!(x.s<a&&x.e<=new Date(a.getTime()+7*36e5)));
     const chips=segs.map(x=>{
       const P=PEOPLE[x.p];const s=x.s>a?x.s.getHours():0,e=x.e<b?x.e.getHours():24;
       const txt=(s==0&&e==24)?"dia todo":(s==0?`até ${pad(e)}h`:(e==24?`a partir ${pad(s)}h`:`${pad(s)}h–${pad(e)}h`));
